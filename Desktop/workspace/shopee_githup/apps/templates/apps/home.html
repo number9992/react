@@ -1,0 +1,77 @@
+{% extends 'apps/base.html' %}
+{% load static %}
+       {% block banner_slider%}
+            <div id="carouselExampleDark" class="carousel carousel-dark slide">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="3" aria-label="Slide 4"></button>
+
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="10000">
+                  <img src="{% static 'apps/images/dth.png'%}" class="d-block w-100" alt="iphone 15 " >
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>iphone 15</h5>
+                    <p>dùng là mê , k phải chê </p>
+                  </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                  <img src="{% static 'apps/images/samsung.jpg'%}" class="d-block w-100" alt="..." height="400">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>samsung ultal</h5>
+                    <p>dùng vào đao đao </p>
+                  </div>
+                </div>
+
+
+                <div class="carousel-item">
+                  <img src="{% static 'apps/images/ip16.jpg'%}" class="d-block w-100" alt="..."height="400">
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>iphone 16 </h5>
+                    <p> đẹp thu hút</p>
+                  </div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+       {% endblock %}
+
+
+
+      {% block main_content %}
+
+                <div class="row" style="width :100%;     padding-bottom: 50px;padding-top: 150px;">
+                    {% for item in products %}
+
+                      <div class="col-lg-3">
+                          <img class="thumbnail" src="{{item.ImageURl}}" alt="">
+
+                          <div class="box-element product" >
+
+                              <h6><strong>{{item.name}}</strong></h6>
+                              <hr>
+                              <button data-product="{{item.id}}" data-action= "add" class="btn btn-outline-secondary add-btn update-cart">Add to cart </button>
+
+                              <a class="btn btn-outline-success" href="{% url 'detail' %}?product_id={{item.id}}">View</a>
+                              <h4 style="display : inline-block ; float :right"><strong>${{item.price |floatformat:2}}</strong></h4>
+<!--                              |floatformat:2 làm tròn số 2 dâu phẩy-->
+                          </div>
+
+                      </div>
+                    {% endfor%}
+                </div>
+
+
+
+
+
+      {%endblock%}

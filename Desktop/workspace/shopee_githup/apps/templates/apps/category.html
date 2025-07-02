@@ -1,0 +1,28 @@
+{% extends 'apps/base.html' %}
+{% load static %}
+       {% block search %}
+            <h5> seach for {{seached}}</h5> <br>
+
+                     <div class="row" style="width :100%;     padding-bottom: 50px;">
+                    {% for item in products %}
+
+                          <div class="col-lg-3">
+                              <img class="thumbnail" src="{{item.ImageURl}}" alt="">
+
+                              <div class="box-element product" >
+
+                                  <h6><strong>{{item.name}}</strong></h6>
+                                  <hr>
+                                  <button data-product="{{item.id}}" data-action= "add" class="btn btn-outline-secondary add-btn update-cart">Add to cart </button>
+
+                                  <a class="btn btn-outline-success" href="#">View</a>
+                                  <h4 style="display : inline-block ; float :right"><strong>${{item.price |floatformat:2}}</strong></h4>
+    <!--                              |floatformat:2 làm tròn số 2 dâu phẩy-->
+                              </div>
+
+                          </div>
+                        {% endfor%}
+                </div>
+
+
+       {% endblock%}
